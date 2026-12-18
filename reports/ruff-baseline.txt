@@ -1,0 +1,206 @@
+src/__init__.py:1:50: W292 [*] No newline at end of file
+  |
+1 | """Пакет с исходным кодом лабораторной работы."""
+  |                                                   W292
+  |
+  = help: Add trailing newline
+
+src/legacy_module.py:6:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 4 |   """
+ 5 |   
+ 6 | / import os
+ 7 | | import sys
+ 8 | | import json
+ 9 | | import hashlib
+10 | | import random
+11 | | from typing import Optional
+12 | | 
+13 | | 
+14 | | ADMIN_PASSWORD = "SuperSecret123"  # намеренная проблема безопасности
+   | |_^ I001
+   |
+   = help: Organize imports
+
+src/legacy_module.py:7:8: F401 [*] `sys` imported but unused
+  |
+6 | import os
+7 | import sys
+  |        ^^^ F401
+8 | import json
+9 | import hashlib
+  |
+  = help: Remove unused import: `sys`
+
+src/legacy_module.py:11:20: F401 [*] `typing.Optional` imported but unused
+   |
+ 9 | import hashlib
+10 | import random
+11 | from typing import Optional
+   |                    ^^^^^^^^ F401
+   |
+   = help: Remove unused import: `typing.Optional`
+
+src/legacy_module.py:14:18: S105 Possible hardcoded password assigned to: "ADMIN_PASSWORD"
+   |
+14 | ADMIN_PASSWORD = "SuperSecret123"  # намеренная проблема безопасности
+   |                  ^^^^^^^^^^^^^^^^ S105
+   |
+
+src/legacy_module.py:17:49: B006 Do not use mutable data structures for argument defaults
+   |
+17 | def calculate_discount(price, discount=0, items=[]):
+   |                                                 ^^ B006
+18 |     """Считает цену со скидкой. TODO: переписать нормально."""
+19 |     if price == None:
+   |
+   = help: Replace with `None`; initialize within function
+
+src/legacy_module.py:19:17: E711 Comparison to `None` should be `cond is None`
+   |
+17 | def calculate_discount(price, discount=0, items=[]):
+18 |     """Считает цену со скидкой. TODO: переписать нормально."""
+19 |     if price == None:
+   |                 ^^^^ E711
+20 |         return 0
+21 |     if discount < 0 or discount > 100:
+   |
+   = help: Replace with `cond is None`
+
+src/legacy_module.py:25:12: RET504 Unnecessary assignment to `result` before `return` statement
+   |
+23 |     items.append(price)
+24 |     result = price - (price * discount / 100)
+25 |     return result
+   |            ^^^^^^ RET504
+   |
+   = help: Remove unnecessary assignment
+
+src/legacy_module.py:32:16: RET504 Unnecessary assignment to `data` before `return` statement
+   |
+30 |         with open(path) as f:
+31 |             data = json.load(f)
+32 |         return data
+   |                ^^^^ RET504
+33 |     except:
+34 |         return {}
+   |
+   = help: Remove unnecessary assignment
+
+src/legacy_module.py:33:5: E722 Do not use bare `except`
+   |
+31 |             data = json.load(f)
+32 |         return data
+33 |     except:
+   |     ^^^^^^ E722
+34 |         return {}
+   |
+
+src/legacy_module.py:39:5: SIM103 Return the condition `password == ADMIN_PASSWORD` directly
+   |
+37 |   def authenticate(user, password):
+38 |       # FIXME: так нельзя делать
+39 |       if password == ADMIN_PASSWORD:
+   |  _____^
+40 | |         return True
+41 | |     return False
+   | |________________^ SIM103
+   |
+   = help: Replace with `return password == ADMIN_PASSWORD`
+
+src/legacy_module.py:46:12: S307 Use of possibly insecure function; consider using `ast.literal_eval`
+   |
+44 | def get_user_input(prompt):
+45 |     value = input(prompt)
+46 |     return eval(value)
+   |            ^^^^^^^^^^^ S307
+   |
+
+src/legacy_module.py:50:8: E721 Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks
+   |
+49 | def compute_hash(data):
+50 |     if type(data) == str:
+   |        ^^^^^^^^^^^^^^^^^ E721
+51 |         data = data.encode()
+52 |     return hashlib.md5(data).hexdigest()
+   |
+
+src/legacy_module.py:52:12: S324 Probable use of insecure hash functions in `hashlib`: `md5`
+   |
+50 |     if type(data) == str:
+51 |         data = data.encode()
+52 |     return hashlib.md5(data).hexdigest()
+   |            ^^^^^^^^^^^ S324
+   |
+
+src/legacy_module.py:57:15: B007 Loop control variable `dirs` not used within loop body
+   |
+55 | def list_files(directory):
+56 |     result = []
+57 |     for root, dirs, files in os.walk(directory):
+   |               ^^^^ B007
+58 |         for name in files:
+59 |             full = os.path.join(root, name)
+   |
+   = help: Rename unused `dirs` to `_dirs`
+
+src/legacy_module.py:65:12: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+   |
+64 | def pick_random(items):
+65 |     return random.choice(items)
+   |            ^^^^^^^^^^^^^^^^^^^^ S311
+   |
+
+src/legacy_module.py:69:5: SIM102 Use a single `if` statement instead of nested `if` statements
+   |
+68 |   def process(data):
+69 |       if len(data) > 0:
+   |  _____^
+70 | |         if data is not None:
+   | |____________________________^ SIM102
+71 |               return [x for x in data if x]
+72 |       return []
+   |
+   = help: Combine `if` statements using `and`
+
+src/legacy_module.py:80:5: F841 Local variable `unused` is assigned to but never used
+   |
+78 |     print(message)
+79 |     print(f"The total is {total}")
+80 |     unused = total * 2
+   |     ^^^^^^ F841
+81 |     return total
+   |
+   = help: Remove assignment to unused variable `unused`
+
+src/legacy_module.py:81:17: W292 [*] No newline at end of file
+   |
+79 |     print(f"The total is {total}")
+80 |     unused = total * 2
+81 |     return total
+   |                  W292
+   |
+   = help: Add trailing newline
+
+tests/__init__.py:1:23: W292 [*] No newline at end of file
+  |
+1 | """Пакет с тестами."""
+  |                        W292
+  |
+  = help: Add trailing newline
+
+tests/test_legacy_module.py.py:24:29: W292 [*] No newline at end of file
+   |
+23 | def test_process_empty():
+24 |     assert process([]) == []
+   |                              W292
+   |
+   = help: Add trailing newline
+
+Found 21 errors.
+[*] 7 fixable with the `--fix` option (8 hidden fixes can be enabled with the `--unsafe-fixes` option).
+Would reformat: src/__init__.py
+Would reformat: src/legacy_module.py
+Would reformat: tests/__init__.py
+Would reformat: tests/test_legacy_module.py.py
+4 files would be reformatted
