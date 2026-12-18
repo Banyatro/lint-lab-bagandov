@@ -1,0 +1,25 @@
+[project]
+name = "lint-lab"
+version = "0.1.0"
+description = "Lab: static analysis and linters"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+# На старте — минимальный набор правил.
+# Студенты расширяют его по заданию.
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "C4", "RET"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]  # assert в тестах — нормально
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
